@@ -1,6 +1,7 @@
 from urllib.parse import urlsplit
 
 import voluptuous as vol
+from homeassistant.helpers import selector
 from homeassistant import config_entries
 from .const import (
     DOMAIN, DEFAULT_NAME, DEFAULT_URL, DEFAULT_RADIUS_KM, DEFAULT_SCAN_INTERVAL,
@@ -10,6 +11,7 @@ from .const import (
     CONF_SHOW_CALLSIGN, CONF_SHOW_ALTITUDE, CONF_SHOW_SPEED, CONF_IMAGE_SIZE,
     CONF_MAP_ENABLED, CONF_TILE_URL, CONF_SHOW_LIFELINER_ALERT,
     DEFAULT_SHOW_LIFELINER_ALERT, CONF_AUTO_NIGHT_MODE, DEFAULT_AUTO_NIGHT_MODE,
+    CONF_LIFELINERS, DEFAULT_LIFELINERS,
 )
 
 
@@ -52,6 +54,13 @@ def _schema(values):
         vol.Required(CONF_MAP_ENABLED, default=values.get(CONF_MAP_ENABLED, DEFAULT_MAP_ENABLED)): bool,
         vol.Required(CONF_TILE_URL, default=values.get(CONF_TILE_URL, DEFAULT_TILE_URL)): str,
         vol.Required(CONF_SHOW_LIFELINER_ALERT, default=values.get(CONF_SHOW_LIFELINER_ALERT, DEFAULT_SHOW_LIFELINER_ALERT)): bool,
+        vol.Required(CONF_LIFELINERS, default=values.get(CONF_LIFELINERS, DEFAULT_LIFELINERS)): selector.SelectSelector(
+            selector.SelectSelectorConfig(
+                options=[{"value": str(n), "label": f"Lifeliner {n}"} for n in range(1, 5)],
+                multiple=True,
+                mode=selector.SelectSelectorMode.DROPDOWN,
+            )
+        ),
         vol.Required(CONF_AUTO_NIGHT_MODE, default=values.get(CONF_AUTO_NIGHT_MODE, DEFAULT_AUTO_NIGHT_MODE)): bool,
     })
 
