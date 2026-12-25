@@ -14,7 +14,7 @@ from .const import (
     CONF_LONGITUDE, CONF_SHOW_CALLSIGN, CONF_SHOW_ALTITUDE, CONF_SHOW_SPEED,
     CONF_IMAGE_SIZE, CONF_INTERVAL, CONF_MAP_ENABLED, CONF_TILE_URL,
     DEFAULT_RADIUS_KM, DEFAULT_IMAGE_SIZE, DEFAULT_SCAN_INTERVAL,
-    DEFAULT_MAP_ENABLED, DEFAULT_TILE_URL, CONF_SHOW_LIFELINER_ALERT, DEFAULT_SHOW_LIFELINER_ALERT, is_lifeliner2,
+    DEFAULT_MAP_ENABLED, DEFAULT_TILE_URL, CONF_SHOW_LIFELINER_ALERT, DEFAULT_SHOW_LIFELINER_ALERT, CONF_LIFELINERS, DEFAULT_LIFELINERS, is_lifeliner,
     CONF_AUTO_NIGHT_MODE, DEFAULT_AUTO_NIGHT_MODE,
 )
 
@@ -236,11 +236,15 @@ class AircraftRadarCamera(CoordinatorEntity, Camera):
             if details:
                 draw.text((x+9, y+2), " / ".join(details), fill=(255, 225, 155), stroke_width=1, stroke_fill=(10, 20, 28))
 
-        if settings.get(CONF_SHOW_LIFELINER_ALERT, DEFAULT_SHOW_LIFELINER_ALERT) and any(is_lifeliner2(p) for p in aircraft):
+        selected_lifeliner_numbers = settings.get(CONF_LIFELINERS, DEFAULT_LIFELINERS)
+        active_lifeliner_numbers = [n for n in selected_lifeliner_numbers if any(is_lifeliner(p, n) for p in aircraft)]
+        show_lifeliner_banner = settings.get(CONF_SHOW_LIFELINER_ALERT, DEFAULT_SHOW_LIFELINER_ALERT) and bool(active_lifeliner_numbers)
+        if show_lifeliner_banner:
             banner_height = max(42, size // 12)
+            banner_text = " & ".join(f"LIFELINER {n}" for n in active_lifeliner_numbers) + " IN DE LUCHT"
             draw.rectangle((0, 0, size, banner_height), fill=(190, 20, 28))
-            draw.text((center, banner_height // 2), "LIFELINER 2 IN DE LUCHT", anchor="mm", fill=(255, 255, 255), stroke_width=1, stroke_fill=(80, 0, 0))
-        draw.text((18, 16 if not (settings.get(CONF_SHOW_LIFELINER_ALERT, DEFAULT_SHOW_LIFELINER_ALERT) and any(is_lifeliner2(p) for p in aircraft)) else max(48, size // 12 + 8)), f"AIRCRAFT RADAR | {radius} KM", fill=text_color)
+            draw.text((center, banner_height // 2), banner_text, anchor="mm", fill=(255, 255, 255), stroke_width=1, stroke_fill=(80, 0, 0))
+        draw.text((18, max(48, size // 12 + 8) if show_lifeliner_banner else 16), f"AIRCRAFT RADAR | {radius} KM", fill=text_color)
         draw.text((18, size-28), f"Toestellen: {visible_count} | verversing: {interval} sec", fill=text_color)
         if map_image is not None:
             draw.text((size-205, size-16), "© OpenStreetMap contributors", fill=(255, 255, 255))
