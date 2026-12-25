@@ -20,5 +20,7 @@ jobs:
         run: |
           gh api --method DELETE repos/kctje/ha-aircraft-radar/releases/497733134 || true
           gh api --method DELETE repos/kctje/ha-aircraft-radar/releases/497740018 || true
+          gh api --method DELETE repos/kctje/ha-aircraft-radar/releases/497740442 || true
           gh api --method DELETE repos/kctje/ha-aircraft-radar/git/refs/tags/v1.4.2 || true
           gh api --method DELETE repos/kctje/ha-aircraft-radar/git/refs/tags/v1.4.3 || true
+          gh api --method DELETE repos/kctje/ha-aircraft-radar/git/refs/tags/v1.4.4 || true
