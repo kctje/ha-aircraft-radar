@@ -1,0 +1,64 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vliegtuigradar instellen",
+        "description": "Kies hoe je radar eruitziet en waar de vliegtuiggegevens vandaan komen.",
+        "data": {
+          "name": "Naam van de radar",
+          "url": "Adres van je ontvanger",
+          "radius_km": "Hoe ver wil je kijken? (km)",
+          "scan_interval": "Hoe vaak vernieuwen? (seconden)",
+          "center_mode": "Middelpunt van de radar",
+          "latitude": "Breedtegraad",
+          "longitude": "Lengtegraad",
+          "show_callsign": "Toon de naam/vluchtcode van vliegtuigen",
+          "show_altitude": "Toon vlieghoogte",
+          "show_speed": "Toon snelheid",
+          "image_size": "Grootte van het radarbeeld",
+          "map_enabled": "Toon de kaart op de achtergrond",
+          "tile_url": "Adres van de kaart",
+          "show_lifeliner_alert": "Melding tonen als Lifeliner 2 vliegt",
+          "auto_night_mode": "'s Nachts automatisch een donkere weergave"
+        },
+        "data_description": {
+          "url": "Het adres van je eigen ADS-B-ontvanger. Bijvoorbeeld http://192.168.1.100/tar1090/data/aircraft.json. Vervang dit door het adres van jouw ontvanger.",
+          "radius_km": "Binnen welke afstand vliegtuigen zichtbaar zijn.",
+          "scan_interval": "Hoe vaak nieuwe vliegtuiggegevens worden opgehaald.",
+          "center_mode": "Kies je thuislocatie of vul zelf coördinaten in."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Radarinstellingen",
+        "description": "Pas de weergave en het bijwerken van je radar aan.",
+        "data": {
+          "name": "Naam van de radar",
+          "url": "Adres van je ontvanger",
+          "radius_km": "Hoe ver wil je kijken? (km)",
+          "scan_interval": "Hoe vaak vernieuwen? (seconden)",
+          "center_mode": "Middelpunt van de radar",
+          "latitude": "Breedtegraad",
+          "longitude": "Lengtegraad",
+          "show_callsign": "Toon de naam/vluchtcode van vliegtuigen",
+          "show_altitude": "Toon vlieghoogte",
+          "show_speed": "Toon snelheid",
+          "image_size": "Grootte van het radarbeeld",
+          "map_enabled": "Toon de kaart op de achtergrond",
+          "tile_url": "Adres van de kaart",
+          "show_lifeliner_alert": "Melding tonen als Lifeliner 2 vliegt",
+          "auto_night_mode": "'s Nachts automatisch een donkere weergave"
+        },
+        "data_description": {
+          "url": "Het adres van je eigen ADS-B-ontvanger.",
+          "radius_km": "Binnen welke afstand vliegtuigen zichtbaar zijn.",
+          "scan_interval": "Hoe vaak nieuwe vliegtuiggegevens worden opgehaald.",
+          "center_mode": "Kies je thuislocatie of vul zelf coördinaten in."
+        }
+      }
+    }
+  }
+}
