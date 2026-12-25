@@ -9,5 +9,5 @@
   "requirements": [
     "Pillow>=10.0.0"
   ],
-  "version": "1.4.6"
+  "version": "1.4.7"
 }
