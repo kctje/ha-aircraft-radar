@@ -1,0 +1,24 @@
+name: Remove old private-history releases and tags
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/cleanup-history.yml
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove releases and tags containing old history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for tag in v1.4.2 v1.4.3; do
+            gh release delete "$tag" --yes || true
+            git push origin --delete "$tag" || true
+          done
