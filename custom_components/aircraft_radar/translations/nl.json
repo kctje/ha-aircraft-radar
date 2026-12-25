@@ -26,6 +26,12 @@
           "radius_km": "Binnen welke afstand vliegtuigen zichtbaar zijn.",
           "scan_interval": "Hoe vaak nieuwe vliegtuiggegevens worden opgehaald.",
           "center_mode": "Kies je thuislocatie of vul zelf coördinaten in."
+        },
+        "options": {
+          "center_mode": {
+            "home": "Thuislocatie",
+            "custom": "Zelf een locatie kiezen"
+          }
         }
       }
     }
@@ -57,6 +63,12 @@
           "radius_km": "Binnen welke afstand vliegtuigen zichtbaar zijn.",
           "scan_interval": "Hoe vaak nieuwe vliegtuiggegevens worden opgehaald.",
           "center_mode": "Kies je thuislocatie of vul zelf coördinaten in."
+        },
+        "options": {
+          "center_mode": {
+            "home": "Thuislocatie",
+            "custom": "Zelf een locatie kiezen"
+          }
         }
       }
     }
