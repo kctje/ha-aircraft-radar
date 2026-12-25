@@ -6,6 +6,8 @@
   "dependencies": [],
   "documentation": "https://github.com/kctje/ha-aircraft-radar",
   "iot_class": "local_polling",
-  "requirements": ["Pillow>=10.0.0"],
-  "version": "1.4.5"
+  "requirements": [
+    "Pillow>=10.0.0"
+  ],
+  "version": "1.4.6"
 }
