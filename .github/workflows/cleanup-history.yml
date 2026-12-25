@@ -14,11 +14,11 @@ jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - name: Remove releases and tags containing old history
+      - name: Remove old releases and tags
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for tag in v1.4.2 v1.4.3; do
-            gh release delete "$tag" --yes || true
-            git push origin --delete "$tag" || true
-          done
+          gh api --method DELETE repos/kctje/ha-aircraft-radar/releases/497733134 || true
+          gh api --method DELETE repos/kctje/ha-aircraft-radar/releases/497740018 || true
+          gh api --method DELETE repos/kctje/ha-aircraft-radar/git/refs/tags/v1.4.2 || true
+          gh api --method DELETE repos/kctje/ha-aircraft-radar/git/refs/tags/v1.4.3 || true
