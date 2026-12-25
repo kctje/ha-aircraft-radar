@@ -27,12 +27,19 @@ CONF_TILE_URL = "tile_url"
 
 CONF_SHOW_LIFELINER_ALERT = "show_lifeliner_alert"
 DEFAULT_SHOW_LIFELINER_ALERT = True
+CONF_LIFELINERS = "lifeliner"
+DEFAULT_LIFELINERS = ["2"]
 
 CONF_AUTO_NIGHT_MODE = "auto_night_mode"
 DEFAULT_AUTO_NIGHT_MODE = True
 
 
-def is_lifeliner2(aircraft):
-    """Return whether an ADS-B aircraft entry identifies Lifeliner 2."""
+def is_lifeliner(aircraft, number):
+    """Return whether an ADS-B aircraft entry identifies a Lifeliner."""
     callsign = str(aircraft.get("flight") or aircraft.get("callsign") or "").strip().upper()
-    return callsign.startswith(("LIFELN2", "LIFELINER2"))
+    return callsign.startswith((f"LIFELN{number}", f"LIFELINER{number}"))
+
+
+def is_lifeliner2(aircraft):
+    """Backward-compatible helper for Lifeliner 2 detection."""
+    return is_lifeliner(aircraft, "2")
