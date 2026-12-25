@@ -1,0 +1,64 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aircraft Radar setup",
+        "description": "Choose how your radar looks and where it gets aircraft data.",
+        "data": {
+          "name": "Radar name",
+          "url": "Aircraft data address",
+          "radius_km": "Radar range (km)",
+          "scan_interval": "Refresh interval (seconds)",
+          "center_mode": "Radar center",
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "show_callsign": "Show aircraft callsigns",
+          "show_altitude": "Show altitude",
+          "show_speed": "Show speed",
+          "image_size": "Radar image size",
+          "map_enabled": "Show map background",
+          "tile_url": "Map tile address",
+          "show_lifeliner_alert": "Show Lifeliner 2 alert",
+          "auto_night_mode": "Automatically switch to night view"
+        },
+        "data_description": {
+          "url": "Het adres van je eigen ADS-B-ontvanger. Bijvoorbeeld http://192.168.1.100/tar1090/data/aircraft.json. Vervang dit door het adres van jouw ontvanger.",
+          "radius_km": "Binnen welke afstand vliegtuigen zichtbaar zijn.",
+          "scan_interval": "Hoe vaak nieuwe vliegtuiggegevens worden opgehaald.",
+          "center_mode": "Kies je thuislocatie of vul zelf coördinaten in."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Radar settings",
+        "description": "Adjust how your radar looks and updates.",
+        "data": {
+          "name": "Radar name",
+          "url": "Aircraft data address",
+          "radius_km": "Radar range (km)",
+          "scan_interval": "Refresh interval (seconds)",
+          "center_mode": "Radar center",
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "show_callsign": "Show aircraft callsigns",
+          "show_altitude": "Show altitude",
+          "show_speed": "Show speed",
+          "image_size": "Radar image size",
+          "map_enabled": "Show map background",
+          "tile_url": "Map tile address",
+          "show_lifeliner_alert": "Show Lifeliner 2 alert",
+          "auto_night_mode": "Automatically switch to night view"
+        },
+        "data_description": {
+          "url": "Het adres van je eigen ADS-B-ontvanger.",
+          "radius_km": "Binnen welke afstand vliegtuigen zichtbaar zijn.",
+          "scan_interval": "Hoe vaak nieuwe vliegtuiggegevens worden opgehaald.",
+          "center_mode": "Kies je thuislocatie of vul zelf coördinaten in."
+        }
+      }
+    }
+  }
+}
